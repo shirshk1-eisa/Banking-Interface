@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{margin:0;display:flex;justify-content:center;align-items:center;height:100vh;background:#eaf4ff;font-family:sans-serif}
+.box{width:280px;background:#fff;padding:15px;border-radius:10px;box-shadow:0 5px 15px #0002}
+.bal{display:flex;justify-content:space-between;background:#d6ecff;padding:10px;border-radius:6px}
+input,button{width:100%;margin:6px 0;padding:8px;border-radius:5px;border:0}
+.d{background:#c8f7dc}.w{background:#fff3c4}
+p{text-align:center;font-size:13px}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="bal"><b>Balance</b><b id="b">₹1000</b></div>
+<input id="a" type="number" placeholder="Amount">
+<button class="d" onclick="t(1)">Deposit</button>
+<button class="w" onclick="t(0)">Withdraw</button>
+<p id="m"></p>
+</div>
+<script>
+let bal=1000;
+function t(x){
+let v=+a.value;
+if(v<=0||(!x&&v>bal))return m.innerText="Invalid amount";
+bal+=x?v:-v;
+b.innerText="₹"+bal;
+m.innerText=x?"Deposited!":"Withdrawn!";
+a.value="";
+}
+</script>
+</body>
+</html>
